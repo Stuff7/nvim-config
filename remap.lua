@@ -25,6 +25,15 @@ vim.o.list = true
 vim.o.linebreak = true
 vim.o.winborder = "rounded"
 
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function()
+    vim.bo.expandtab = true
+    vim.bo.tabstop = 2
+    vim.bo.softtabstop = 2
+    vim.bo.shiftwidth = 2
+  end,
+})
+
 local M = {}
 
 function M.map(mode, lhs, rhs, opts)
@@ -41,19 +50,6 @@ function M.smart_format()
 
   if #clients > 0 then
     vim.lsp.buf.format({ async = false })
-  else
-    -- Stable Manual Fallback
-    local view = vim.fn.winsaveview()
-
-    -- The "Undo Anchor" trick
-    vim.cmd([[
-            normal! ix
-            normal! "_x
-            undojoin
-            keepjumps lockmarks normal! ggVG=
-        ]])
-
-    vim.fn.winrestview(view)
   end
 end
 

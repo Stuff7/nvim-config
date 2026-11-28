@@ -39,6 +39,7 @@ local c = {
   pink400 = "#f472b6",
   pink500 = "#ec4899",
   purple = "#998CFF",
+  red = "#FF5444",
   rose400 = "#fb7185",
   violet = "#C586C0",
   violet300 = "#c4b5fd",
@@ -63,6 +64,7 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     vim.api.nvim_set_hl(0, "@lsp.type.interface", { fg = c.orange, italic = true })
     vim.api.nvim_set_hl(0, "@lsp.type.struct", { fg = c.paleAquamarine })
     vim.api.nvim_set_hl(0, "@lsp.type.enum", { fg = c.lightRed })
+    vim.api.nvim_set_hl(0, "@lsp.type.error", { fg = c.red })
     vim.api.nvim_set_hl(0, "@lsp.type.errorTag", { fg = c.orange })
     vim.api.nvim_set_hl(0, "@lsp.type.namespace", { fg = c.indigo200 })
     vim.api.nvim_set_hl(0, "@lsp.type.derive", { fg = c.lightBrown })
@@ -73,9 +75,9 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     vim.api.nvim_set_hl(0, "@function.macro", { fg = c.blue })
     -- C
     vim.api.nvim_set_hl(0, "@lsp.mod.usedAsMutablePointer", { fg = c.purple, bold = true })
-    vim.api.nvim_set_hl(0, "@lsp.mod.readonly", { fg = c.accentBlue })
+    vim.api.nvim_set_hl(0, "@lsp.mod.readonly", { underdotted = true })
     vim.api.nvim_set_hl(0, "@lsp.type.label", { fg = c.orange, italic = true })
-    vim.api.nvim_set_hl(0, "@lsp.mod.static", { bold = true })
+    -- vim.api.nvim_set_hl(0, "@lsp.mod.static", { bold = true })
     vim.api.nvim_set_hl(0, "@lsp.mod.global", { bold = true })
 
     vim.api.nvim_set_hl(0, "@function.builtin", { fg = c.amber300, bold = true })
